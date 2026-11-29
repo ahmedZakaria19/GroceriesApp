@@ -154,15 +154,17 @@ class AccountRow extends StatelessWidget {
         children: [
           Icon(iconData),
           SizedBox(width: 20),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 18,
-              color: Color(0xFF181725),
-              fontWeight: FontWeight(600),
+          Expanded(
+            child: Text(
+              text,
+              style: TextStyle(
+                fontSize: 18,
+                color: Color(0xFF181725),
+                fontWeight: FontWeight(600),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
           ),
-          Spacer(),
           Icon(Icons.arrow_forward_ios, size: 16),
         ],
       ),
