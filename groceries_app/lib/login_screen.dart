@@ -16,7 +16,11 @@ class LoginScreen extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Center(
-                child: Image.asset('assets/common/carrot.png', width: 47, height: 55),
+                child: Image.asset(
+                  'assets/common/carrot.png',
+                  width: 47,
+                  height: 55,
+                ),
               ),
               SizedBox(height: 100),
 
@@ -79,8 +83,9 @@ class LoginScreen extends StatelessWidget {
               ),
               SizedBox(height: 30),
 
-              InkWell(
-                onTap: () {
+              AppButton(
+                text: "Log In",
+                function: () {
                   Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
@@ -88,7 +93,6 @@ class LoginScreen extends StatelessWidget {
                     ),
                   );
                 },
-                child: AppButton(text: "Log In"),
               ),
               SizedBox(height: 25),
 

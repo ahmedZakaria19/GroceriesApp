@@ -7,37 +7,37 @@ class ExploreScreen extends StatelessWidget {
 
   static List<ProductItem> products = [
     ProductItem(
-      imagePath: 'assets/explore/fruits.png',
+      imagePath: 'assets/categories/fruits.png',
       text: 'Fresh Fruits\n& Vegetable',
       bgcolor: Color(0x1A53B175),
       screen: null,
     ),
     ProductItem(
-      imagePath: 'assets/explore/oil.png',
+      imagePath: 'assets/categories/oil.png',
       text: 'Cooking Oil\n& Ghee',
       bgcolor: Color(0x1AF8A44C),
       screen: null,
     ),
     ProductItem(
-      imagePath: 'assets/explore/meat.png',
+      imagePath: 'assets/categories/meat.png',
       text: 'Meat & Fish',
       bgcolor: Color(0x40F7A593),
       screen: null,
     ),
     ProductItem(
-      imagePath: 'assets/explore/bakery.png',
+      imagePath: 'assets/categories/bakery.png',
       text: 'Bakery & Snacks',
       bgcolor: Color(0x40D3B0E0),
       screen: null,
     ),
     ProductItem(
-      imagePath: 'assets/explore/eggs.png',
+      imagePath: 'assets/categories/eggs.png',
       text: 'Dairy & Eggs',
       bgcolor: Color(0x40FDE598),
       screen: null,
     ),
     ProductItem(
-      imagePath: 'assets/explore/beverages.png',
+      imagePath: 'assets/categories/beverages.png',
       text: 'Beverages',
       bgcolor: Color(0x40B7DFF5),
       screen: BeveragesScreen(),

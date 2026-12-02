@@ -1,17 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:groceries_app/product_model.dart';
 
 class ProductCard extends StatelessWidget {
   const ProductCard({
     super.key,
-    required this.imagePath,
-    required this.mainText,
-    required this.secondaryText,
-    required this.price,
+    required this.product,
   });
-  final String imagePath;
-  final String mainText;
-  final String secondaryText;
-  final double price;
+  final ProductModel product;
 
   @override
   Widget build(BuildContext context) {
@@ -27,11 +22,11 @@ class ProductCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(child: Image.asset(imagePath, width: 100, height: 70)),
+          Center(child: Image.asset(product.imagePath, width: 100, height: 70)),
           Text(
-            mainText,
+            product.title,
             maxLines: 2,
-            overflow: TextOverflow.ellipsis ,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 16,
               color: Color(0xFF181725),
@@ -39,13 +34,18 @@ class ProductCard extends StatelessWidget {
             ),
           ),
 
-          Text(secondaryText,maxLines: 1,overflow: TextOverflow.ellipsis ,style: TextStyle(color: Color(0xFF7C7C7C))),
+          Text(
+            product.subTitle,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(color: Color(0xFF7C7C7C)),
+          ),
 
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "\$$price",
+                "\$${product.price.toStringAsFixed(2)}",
                 style: TextStyle(
                   fontWeight: FontWeight(600),
                   fontSize: 18,

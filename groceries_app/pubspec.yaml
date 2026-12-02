@@ -69,10 +69,14 @@ flutter:
   assets:
     - assets/common/
     - assets/icons/
-    - assets/home/
-    - assets/explore/
-    - assets/beverages/
     - assets/account/
+    - assets/categories/
+    - assets/fruits/
+    - assets/vegetables/
+    - assets/meat/
+    - assets/eggs/
+    - assets/groceries/
+    - assets/beverages/
     
 
   # An image asset can refer to one or more resolution-specific "variants", see

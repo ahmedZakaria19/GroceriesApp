@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:groceries_app/account_screen.dart';
+import 'package:groceries_app/cart_screen.dart';
 import 'package:groceries_app/explore_screen.dart';
+import 'package:groceries_app/favoruite_screen.dart';
 import 'package:groceries_app/home_screen.dart';
-import 'package:groceries_app/login_screen.dart';
 
 class BottomNavBarScreen extends StatefulWidget {
   const BottomNavBarScreen({super.key});
@@ -16,8 +17,8 @@ class _BottomNavBarScreenState extends State<BottomNavBarScreen> {
   List<Widget> screens = [
     HomeScreen(),
     ExploreScreen(),
-    LoginScreen(),
-    LoginScreen(),
+    CartScreen(),
+    FavoruiteScreen(),
     AccountScreen(),
   ];
   @override

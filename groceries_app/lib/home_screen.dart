@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:groceries_app/product_model.dart';
 import 'package:groceries_app/widgets/app_home_row.dart';
 import 'package:groceries_app/widgets/app_product_horizontal_list.dart';
-import 'package:groceries_app/widgets/app_product_card.dart';
 import 'package:groceries_app/widgets/app_search_field.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -10,12 +10,12 @@ class HomeScreen extends StatelessWidget {
   static const List<GroceryCategoryCard> _groceries = [
     GroceryCategoryCard(
       title: 'Pulses',
-      imagePath: 'assets/home/pulses.png',
+      imagePath: 'assets/groceries/pulses.png',
       backgroundColor: Color(0xFFFEF2E4),
     ),
     GroceryCategoryCard(
       title: 'Rice',
-      imagePath: 'assets/home/rice.png',
+      imagePath: 'assets/groceries/rice.png',
       backgroundColor: Color(0xFFE5F4EA),
     ),
   ];
@@ -52,55 +52,13 @@ class HomeScreen extends StatelessWidget {
               AppHomeRow(text: "Exclusive Offer"),
               SizedBox(height: 15),
 
-              ProductsHorizontalList(
-                products: [
-                  ProductCard(
-                    imagePath: 'assets/home/banana.png',
-                    mainText: 'Organic Bananas',
-                    secondaryText: '7pcs, Price',
-                    price: 4.99,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/home/apple.png',
-                    mainText: 'Red Apple',
-                    secondaryText: '1kg, Price',
-                    price: 4.99,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/common/carrot.png',
-                    mainText: 'carrot',
-                    secondaryText: '1kg, Price',
-                    price: 4.99,
-                  ),
-                ],
-              ),
+              ProductsHorizontalList(products: exclusiveOfferProducts),
               SizedBox(height: 30),
 
               AppHomeRow(text: "Best Selling"),
               SizedBox(height: 20),
 
-              ProductsHorizontalList(
-                products: [
-                  ProductCard(
-                    imagePath: 'assets/home/pepper.png',
-                    mainText: "Red pepper",
-                    secondaryText: "1kg, Price",
-                    price: 4.99,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/home/ginger.png',
-                    mainText: "Organic ginger",
-                    secondaryText: "1kg, Price",
-                    price: 4.99,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/common/carrot.png',
-                    mainText: 'carrot',
-                    secondaryText: '1kg, Price',
-                    price: 4.99,
-                  ),
-                ],
-              ),
+              ProductsHorizontalList(products: bestSellingProducts),
               SizedBox(height: 30),
 
               AppHomeRow(text: "Groceries"),
@@ -117,23 +75,8 @@ class HomeScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 20),
-              ProductsHorizontalList(
-                products: [
-                  ProductCard(
-                    imagePath: 'assets/home/beef.png',
-                    mainText: "Beef Bone",
-
-                    secondaryText: "1kg, Price",
-                    price: 4.99,
-                  ),
-                  ProductCard(
-                    imagePath: 'assets/home/chicken.png',
-                    mainText: "Broiler Chicken",
-                    secondaryText: "1kg, Price",
-                    price: 4.99,
-                  ),
-                ],
-              ),
+              ProductsHorizontalList(products: groceriesProducts),
+              SizedBox(height: 20),
             ],
           ),
         ),
