@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:groceries_app/bottom_nav_bar_screen.dart';
+import 'package:groceries_app/signup_screen.dart';
 import 'package:groceries_app/widgets/app_button.dart';
 import 'package:groceries_app/widgets/app_form_field.dart';
 
@@ -103,11 +104,14 @@ class LoginScreen extends StatelessWidget {
                     "Don’t have an account? ",
                     style: TextStyle(fontWeight: FontWeight(600)),
                   ),
-                  Text(
-                    "Sign up ",
-                    style: TextStyle(
-                      fontWeight: FontWeight(600),
-                      color: Color(0xFF53B175),
+                  InkWell(
+                    onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>SignupScreen())),
+                    child: Text(
+                      "Sign up ",
+                      style: TextStyle(
+                        fontWeight: FontWeight(600),
+                        color: Color(0xFF53B175),
+                      ),
                     ),
                   ),
                 ],

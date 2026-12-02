@@ -10,21 +10,24 @@ A clean, modern mobile application for online grocery shopping built with **Flut
 
 ## 📱 Screenshots
 
-| Login Screen | Sign Up Screen | Home Screen | Explore Screen |
-| :---: | :---: | :---: | :---: |
-| <img src="groceries_app/screenshots/login.png" width="200" alt="Login Screen"/> | <img src="groceries_app/screenshots/signup.png" width="200" alt="Sign Up Screen"/> | <img src="groceries_app/screenshots/home.png" width="200" alt="Home Screen"/> | <img src="groceries_app/screenshots/explore.png" width="200" alt="Explore Screen"/> |
+| Splash Screen | Welcome Screen | Login Screen | Sign Up Screen | Home Screen |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="groceries_app/screenshots/splash.png" width="180" alt="Splash Screen"/> | <img src="groceries_app/screenshots/welcome.png" width="180" alt="Welcome Screen"/> | <img src="groceries_app/screenshots/login.png" width="180" alt="Login Screen"/> | <img src="groceries_app/screenshots/signup.png" width="180" alt="Sign Up Screen"/> | <img src="groceries_app/screenshots/home.png" width="180" alt="Home Screen"/> |
 
-| Beverages Screen | My Cart Screen | Favourite Screen | Account Screen |
-| :---: | :---: | :---: | :---: |
-| <img src="groceries_app/screenshots/beverages.png" width="200" alt="Beverages Screen"/> | <img src="groceries_app/screenshots/cart.png" width="200" alt="My Cart Screen"/> | <img src="groceries_app/screenshots/favoruite.png" width="200" alt="Favourite Screen"/> | <img src="groceries_app/screenshots/account.png" width="200" alt="Account Screen"/> |
+| Explore Screen | Beverages Screen | My Cart Screen | Favourite Screen | Account Screen |
+| :---: | :---: | :---: | :---: | :---: |
+| <img src="groceries_app/screenshots/explore.png" width="180" alt="Explore Screen"/> | <img src="groceries_app/screenshots/beverages.png" width="180" alt="Beverages Screen"/> | <img src="groceries_app/screenshots/cart.png" width="180" alt="My Cart Screen"/> | <img src="groceries_app/screenshots/favoruite.png" width="180" alt="Favourite Screen"/> | <img src="groceries_app/screenshots/account.png" width="180" alt="Account Screen"/> |
 
 ---
 
 ## ✨ Features
 
+- **Splash & Onboarding:**
+  - **Splash Screen:** Branded green splash screen (`SplashScreen`) that automatically navigates to the welcome screen after a 2-second delay.
+  - **Welcome Screen:** Full-screen onboarding (`WelcomeScreen`) with a **Get Started** CTA leading to the login flow.
 - **User Authentication:**
-  - **Login:** Email and password inputs (`AppFormField`), "Forgot Password?" text, and navigation to `BottomNavBarScreen`.
-  - **Sign Up:** Account registration UI with username, email, and obscured password fields.
+  - **Login:** Email and password inputs (`AppFormField`), "Forgot Password?" text, **Sign up** switcher, and navigation to `BottomNavBarScreen`.
+  - **Sign Up:** Account registration UI with username, email, and obscured password fields, **Login** switcher (`Navigator.pushReplacement`), and navigation to `BottomNavBarScreen`.
 - **Home & Store Discovery:**
   - **Location & Search:** Current delivery location header and a `Search Store` bar (`AppSearchField`).
   - **Product Carousels:** Horizontal scrollable sections for **Exclusive Offer**, **Best Selling**, and **Groceries** meats driven by dedicated `ProductModel` lists (`exclusiveOfferProducts`, `bestSellingProducts`, `groceriesProducts`) and reusable `ProductCard` widgets.
@@ -62,7 +65,7 @@ groceries_app/
 │   ├── account/                     # User profile image
 │   ├── beverages/                   # Beverage product images
 │   ├── categories/                  # Explore category cover thumbnails
-│   ├── common/                      # Brand carrot logo
+│   ├── common/                      # Brand logos, splash & welcome UI assets
 │   ├── eggs/                        # Dairy & eggs images
 │   ├── fruits/                      # Fruit product images
 │   ├── groceries/                   # Pulses & rice images
@@ -89,6 +92,8 @@ groceries_app/
 │   ├── login_screen.dart            # User login screen
 │   ├── main.dart                    # Application entry point
 │   ├── product_model.dart           # ProductModel & section product lists
-│   └── signup_screen.dart           # User registration screen
+│   ├── signup_screen.dart           # User registration screen
+│   ├── splash_screen.dart           # Branded splash screen
+│   └── welcome_screen.dart          # Store onboarding welcome screen
 └── screenshots/                     # App UI screenshots
 ```

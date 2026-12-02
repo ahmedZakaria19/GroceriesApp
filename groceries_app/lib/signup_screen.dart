@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:groceries_app/bottom_nav_bar_screen.dart';
+import 'package:groceries_app/login_screen.dart';
 import 'package:groceries_app/widgets/app_form_field.dart';
 
 import 'package:groceries_app/widgets/app_button.dart';
@@ -49,7 +51,6 @@ class SignupScreen extends StatelessWidget {
               AppFormField(hintText: "Your Name"),
               SizedBox(height: 20),
 
-
               Text(
                 "Email",
                 style: TextStyle(
@@ -60,7 +61,6 @@ class SignupScreen extends StatelessWidget {
               SizedBox(height: 10),
               AppFormField(hintText: "example@gmail.com"),
               SizedBox(height: 30),
-
 
               Text(
                 "Password",
@@ -107,7 +107,13 @@ class SignupScreen extends StatelessWidget {
               ),
               SizedBox(height: 30),
 
-              AppButton(text: "Signup"),
+              AppButton(
+                text: "Signup",
+                function: () => Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => BottomNavBarScreen()),
+                ),
+              ),
               SizedBox(height: 25),
 
               Row(
@@ -117,11 +123,17 @@ class SignupScreen extends StatelessWidget {
                     "Already have an account? ",
                     style: TextStyle(fontWeight: FontWeight(600)),
                   ),
-                  Text(
-                    "Login",
-                    style: TextStyle(
-                      fontWeight: FontWeight(600),
-                      color: Color(0xFF53B175),
+                  InkWell(
+                    onTap: () => Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(builder: (context) => LoginScreen()),
+                    ),
+                    child: Text(
+                      "Login",
+                      style: TextStyle(
+                        fontWeight: FontWeight(600),
+                        color: Color(0xFF53B175),
+                      ),
                     ),
                   ),
                 ],
