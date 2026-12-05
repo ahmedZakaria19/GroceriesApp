@@ -87,11 +87,12 @@ class LoginScreen extends StatelessWidget {
               AppButton(
                 text: "Log In",
                 function: () {
-                  Navigator.pushReplacement(
+                  Navigator.pushAndRemoveUntil(
                     context,
                     MaterialPageRoute(
                       builder: (context) => BottomNavBarScreen(),
                     ),
+                    (e)=>false,
                   );
                 },
               ),
@@ -105,7 +106,7 @@ class LoginScreen extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight(600)),
                   ),
                   InkWell(
-                    onTap: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (context)=>SignupScreen())),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context)=>SignupScreen())),
                     child: Text(
                       "Sign up ",
                       style: TextStyle(

@@ -3,6 +3,7 @@ import 'package:groceries_app/product_model.dart';
 import 'package:groceries_app/widgets/app_home_row.dart';
 import 'package:groceries_app/widgets/app_product_horizontal_list.dart';
 import 'package:groceries_app/widgets/app_search_field.dart';
+import 'package:carousel_slider/carousel_slider.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -19,13 +20,17 @@ class HomeScreen extends StatelessWidget {
       backgroundColor: Color(0xFFE5F4EA),
     ),
   ];
-
+  static const List<String> images = [
+    'assets/banners/banner.png',
+    'assets/banners/banner2.jpg',
+    'assets/banners/banner3.jpeg',
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24),
+          padding: EdgeInsets.symmetric(horizontal: 24, vertical: 20),
           child: Column(
             children: [
               Image.asset('assets/common/carrot.png', width: 20, height: 23),
@@ -48,7 +53,31 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 20),
               AppSearchField(),
               SizedBox(height: 15),
-
+              CarouselSlider(
+                options: CarouselOptions(
+                  height: 120.0,
+                  viewportFraction: 1,
+                  autoPlay: true,
+                  autoPlayInterval: Duration(seconds: 2),
+                ),
+                items: images.map((i) {
+                  return Builder(
+                    builder: (BuildContext context) {
+                      return Container(
+                        width: MediaQuery.of(context).size.width,
+                        margin: EdgeInsets.symmetric(horizontal: 5.0),
+                        decoration: BoxDecoration(
+                          image: DecorationImage(
+                            image: AssetImage(i),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      );
+                    },
+                  );
+                }).toList(),
+              ),
+              SizedBox(height: 30),
               AppHomeRow(text: "Exclusive Offer"),
               SizedBox(height: 15),
 

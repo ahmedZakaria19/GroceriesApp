@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:groceries_app/bottom_nav_bar_screen.dart';
-import 'package:groceries_app/login_screen.dart';
 import 'package:groceries_app/widgets/app_form_field.dart';
 
 import 'package:groceries_app/widgets/app_button.dart';
@@ -109,9 +108,10 @@ class SignupScreen extends StatelessWidget {
 
               AppButton(
                 text: "Signup",
-                function: () => Navigator.pushReplacement(
+                function: () => Navigator.pushAndRemoveUntil(
                   context,
                   MaterialPageRoute(builder: (context) => BottomNavBarScreen()),
+                  (e)=>false
                 ),
               ),
               SizedBox(height: 25),
@@ -124,10 +124,7 @@ class SignupScreen extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight(600)),
                   ),
                   InkWell(
-                    onTap: () => Navigator.pushReplacement(
-                      context,
-                      MaterialPageRoute(builder: (context) => LoginScreen()),
-                    ),
+                    onTap: () => Navigator.pop(context),
                     child: Text(
                       "Login",
                       style: TextStyle(

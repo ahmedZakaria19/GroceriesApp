@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:groceries_app/checkout_model.dart';
+import 'package:groceries_app/order_accepted_screen.dart';
 import 'package:groceries_app/product_model.dart';
 import 'package:groceries_app/widgets/app_button.dart';
 
@@ -83,7 +84,7 @@ class CartScreen extends StatelessWidget {
                           ],
                         ),
                         SizedBox(height: 10),
-                        AppButton(text: 'Place Order'),
+                        AppButton(text: 'Place Order',function: () => Navigator.push(context, MaterialPageRoute(builder: (context)=>OrderAcceptedScreen())),),
                       ],
                     ),
                   ),
