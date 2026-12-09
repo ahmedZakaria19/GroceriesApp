@@ -4,6 +4,7 @@ import 'package:groceries_app/widgets/app_home_row.dart';
 import 'package:groceries_app/widgets/app_product_horizontal_list.dart';
 import 'package:groceries_app/widgets/app_search_field.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -53,30 +54,7 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 20),
               AppSearchField(),
               SizedBox(height: 15),
-              CarouselSlider(
-                options: CarouselOptions(
-                  height: 120.0,
-                  viewportFraction: 1,
-                  autoPlay: true,
-                  autoPlayInterval: Duration(seconds: 2),
-                ),
-                items: images.map((i) {
-                  return Builder(
-                    builder: (BuildContext context) {
-                      return Container(
-                        width: MediaQuery.of(context).size.width,
-                        margin: EdgeInsets.symmetric(horizontal: 5.0),
-                        decoration: BoxDecoration(
-                          image: DecorationImage(
-                            image: AssetImage(i),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                      );
-                    },
-                  );
-                }).toList(),
-              ),
+              SliderHome(images: images),
               SizedBox(height: 30),
               AppHomeRow(text: "Exclusive Offer"),
               SizedBox(height: 15),
@@ -110,6 +88,70 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class SliderHome extends StatefulWidget {
+  const SliderHome({super.key, required this.images});
+
+  final List<String> images;
+
+  @override
+  State<SliderHome> createState() => _SliderHomeState();
+}
+
+class _SliderHomeState extends State<SliderHome> {
+  int activeIndex = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      alignment: Alignment.bottomCenter,
+      children: [
+        CarouselSlider(
+          options: CarouselOptions(
+            height: 120.0,
+            viewportFraction: 1,
+            autoPlay: true,
+            autoPlayInterval: Duration(seconds: 2),
+            onPageChanged: (index, reason) {
+              setState(() {
+                activeIndex = index;
+              });
+            },
+          ),
+
+          items: widget.images.map((i) {
+            return Builder(
+              builder: (BuildContext context) {
+                return Container(
+                  width: MediaQuery.of(context).size.width,
+                  margin: EdgeInsets.symmetric(horizontal: 5.0),
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(i),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                );
+              },
+            );
+          }).toList(),
+        ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 5.0),
+          child: AnimatedSmoothIndicator(
+            activeIndex: activeIndex,
+            count: widget.images.length,
+            effect: WormEffect(
+              dotWidth: 10,
+              dotHeight: 10,
+              activeDotColor: Color(0xFF53B175),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
